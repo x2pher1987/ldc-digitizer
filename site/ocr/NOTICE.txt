@@ -1,0 +1,6 @@
+OCR parts used by LDC Digitizer
+- ort.js, engine.wasm: ONNX Runtime Web 1.31.1, Microsoft, MIT License.
+- find.json, read.json: PP-OCRv4 mobile text detection and recognition, PaddlePaddle / PaddleOCR, Apache License 2.0,
+  converted to ONNX by the @gutenye/ocr-models package (MIT). Changed here: weights stored as 16-bit numbers, the
+  recognizer cut down to 94 Latin letters, digits and signs, both saved as base64 text.
+- core.js, worker.js: written for this app.

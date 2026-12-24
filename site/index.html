@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LDC Digitizer</title>
+<meta name="description" content="LDC Digitizer reads scanned Philippine Lot Data Computation forms twice, with OCR and with Claude, compares every number and turns the lot into an AutoCAD polyline, a lot label and a KML file for Google Earth and QGIS. It computes the traverse, compares it with the form, catches 9 and 3 misreads and keeps lot records. One mode button switches the whole app between 20 interface designs, from a CAD screen to a survey instrument and a phone.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020617">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/modes.css">
+</head>
+<body>
+<!--
+  js/engine.js   traverse, checks, digit repair, datum shift, exports (no page code)
+  js/samples.js  two made-up lots
+  js/site.js     Claude through /api/claude, and the offline copy
+  js/settle.js   joins two readings of one form: agreement, then the traverse, then the user
+  js/read.js     runs the OCR worker, cuts pictures for Claude, builds the reading report
+  js/store.js    state, records, reading scans with Claude and OCR, every action
+  js/ui.js       shared pieces: drawing, corner table, form view, dialogs
+  js/modes-*.js  the 20 modes, five per file, styled in css/modes.css
+  js/app.js      mode strip and start-up
+  vendor/        Preact with htm, and pdf.js 3.11.174 (loaded only for PDF scans)
+  ocr/           PP-OCRv4 (find.json, read.json) on ONNX Runtime Web 1.31.1 (ort.js, engine.wasm), core.js, worker.js; loaded at the first scan
+-->
+<div id="strip"><div id="strip-in" style="display:contents"></div></div>
+<input id="file" class="vh" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" aria-label="CHOOSE LDC FORM SCANS" tabindex="-1">
+<div id="app"><p style="padding:40px;font:600 18px system-ui">OPENING LDC DIGITIZER</p></div>
+<script src="vendor/preact-htm.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/settle.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/read.js"></script>
+<script src="js/site.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/modes-a.js"></script>
+<script src="js/modes-b.js"></script>
+<script src="js/modes-c.js"></script>
+<script src="js/modes-d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
